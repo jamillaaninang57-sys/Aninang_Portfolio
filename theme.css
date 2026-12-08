@@ -1,0 +1,98 @@
+/* =========================================================
+   Pink theme: light + dark   (loaded AFTER style.css / admin_style.css)
+   Light: soft blush background, deep rose accent
+   Dark : dark plum background, hot pink accent
+   ========================================================= */
+:root {
+    --surface: #fff;
+    /* shared */
+    --ink: #3f1329; --muted: #8d5a72; --line: #f6c6d8;
+    /* public site */
+    --pink-50: #fdeef3; --pink-500: #db2777; --pink-600: #be185d; --berry: #5e1a3b;
+    /* admin */
+    --cream: #fdeef3; --rose-600: #be185d; --rose-500: #db2777; --wine-800: #be185d; --wine-700: #5e1a3b;
+    color-scheme: light;
+}
+html[data-theme="dark"] {
+    --surface: #2a1233;
+    --ink: #fbe6f1; --muted: #c39bb5; --line: #4d2760;
+    --pink-50: #1c0a24; --pink-100: #2f1639; --pink-200: #4a2358; --pink-300: #8a3d7f; --pink-400: #ff6fb5;
+    --pink-500: #ff4fa3; --pink-600: #ff7ab8; --berry: #ffd6ea; --white: #2a1233;
+    --cream: #1c0a24; --blush-100: #3a1b47; --blush-200: #4d2760;
+    --rose-300: #8a3d7f; --rose-400: #ff6fb5; --rose-500: #ff4fa3; --rose-600: #ff4fa3;
+    --wine-700: #ffd6ea; --wine-800: #ff4fa3; --wine-900: #ff7ab8;
+    --ok: #6ee7a8; --ok-bg: #12301f; --err: #ff8fa8; --err-bg: #3b1224;
+    --shadow: 0 14px 34px rgba(0, 0, 0, .35); --shadow-lg: 0 26px 54px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+}
+
+/* Smooth fade while switching (class is added by theme.js for ~0.7s) */
+html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+    transition: background-color .55s ease, color .55s ease, border-color .55s ease, box-shadow .55s ease, fill .55s ease !important;
+}
+
+/* ---------- Light-mode touches ---------- */
+.sidebar { background: linear-gradient(175deg, #e8508f, #be185d 75%); }
+
+/* ---------- Dark mode: surfaces that were hard-coded white ---------- */
+html[data-theme="dark"] .bar-inner { background: rgba(42, 18, 51, .82); }
+html[data-theme="dark"] .btn-ghost, html[data-theme="dark"] .know-empty { background: rgba(42, 18, 51, .7); }
+html[data-theme="dark"] :is(.empty, .hello, .chips li, .badge, .loc-chip, .quick a, .facts li, .info-card, .skill-box, .paper,
+    .paper-sheet, .note, .file-card, .cert, .logo-box, .panel, .card, .stat, .file-list li, .login-panel, .art-chips li,
+    .form input[type=file]) { background: var(--surface); }
+html[data-theme="dark"] .note.problem { background: linear-gradient(160deg, #3a1b47, var(--surface)); border-color: var(--pink-200); }
+html[data-theme="dark"] :is(.hero-photo .photo, .about-photo img, .more-photo img) { border-color: var(--surface); }
+html[data-theme="dark"] .b1 { background: #6b2a7e; opacity: .4; }
+html[data-theme="dark"] .b2 { background: #8f2a74; opacity: .32; }
+html[data-theme="dark"] .b3 { background: #4a2358; opacity: .4; }
+html[data-theme="dark"] .spark { opacity: .55; }
+html[data-theme="dark"] :is(.quick .ico, .mini-icon, .skill-box h3 i) { background: linear-gradient(135deg, #ff4fa3, #c2185b); }
+html[data-theme="dark"] .topbar nav a.active, html[data-theme="dark"] .topbar nav a.nav-login,
+html[data-theme="dark"] .btn-primary { color: #2a0a1c; }
+html[data-theme="dark"] .topbar nav a.active i, html[data-theme="dark"] .topbar nav a.nav-login i { color: #2a0a1c; }
+
+/* Footer (dark): dark plum background so the name and text are easy to read */
+html[data-theme="dark"] .site-footer { background: rgba(28, 10, 36, .88); border-top-color: var(--line); color: var(--muted); }
+html[data-theme="dark"] .site-footer .logo { color: var(--pink-600); }
+
+/* Login page (dark): the left art panel turns dark plum too */
+html[data-theme="dark"] .login-art { background: linear-gradient(160deg, #4a1d5e, #2a1233 85%); }
+html[data-theme="dark"] .login-art :is(.login-chips li, .art-chips li) { background: rgba(255, 255, 255, .1); color: #ffd6ea; border-color: rgba(255, 255, 255, .22); }
+
+/* Admin (dark) */
+html[data-theme="dark"] .sidebar { background: linear-gradient(175deg, #4a1d5e, #2a1233 80%); }
+html[data-theme="dark"] .sidebar nav a.active { background: #ff4fa3; color: #2a0a1c; }
+html[data-theme="dark"] .sidebar nav a.active i { color: #2a0a1c; }
+html[data-theme="dark"] :is(.btn-dark, .btn-go, .menu-toggle) { color: #2a0a1c; }
+html[data-theme="dark"] .btn-danger:hover { background: #4d1a30; }
+html[data-theme="dark"] .tag-edu { background: #4a2358; color: #ffb3d9; }
+html[data-theme="dark"] :is(.form input:focus, .form select:focus, .form textarea:focus, .login-card input:focus) { background: #35173f; }
+html[data-theme="dark"] .login-panel { box-shadow: -20px 0 60px rgba(0, 0, 0, .4); }
+
+/* =========================================================
+   The switch: a small round icon button (moon in light mode, sun in dark mode)
+   ========================================================= */
+.tt {
+    position: relative; flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; margin: 0;
+    border: 1px solid var(--line); border-radius: 50%; cursor: pointer; vertical-align: middle;
+    background: var(--surface); color: var(--pink-600);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .15s ease;
+}
+.tt:hover { background: var(--pink-100, #fde4ee); border-color: var(--pink-300, #f3a9c6); }
+.tt:active { transform: scale(.94); }
+.tt:focus-visible { outline: 2px solid var(--pink-400, #ff78ab); outline-offset: 2px; }
+.ti { grid-area: 1 / 1; width: 18px; height: 18px; transition: opacity .3s ease, transform .45s cubic-bezier(.4, 1.3, .5, 1); }
+.ti-moon { opacity: 1; transform: rotate(0) scale(1); }
+.ti-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+html[data-theme="dark"] .ti-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+html[data-theme="dark"] .ti-sun { opacity: 1; transform: rotate(0) scale(1); }
+
+/* ---------- Placement ---------- */
+.topbar nav .tt { margin-left: 8px; margin-right: 2px; }
+@media (max-width: 1120px) {
+    .topbar nav .tt { align-self: center; margin: 8px 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tt, .tt * { transition-duration: .01ms !important; animation: none !important; }
+}
